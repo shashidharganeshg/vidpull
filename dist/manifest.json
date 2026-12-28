@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "VidPull — Video & Stream Downloader",
+  "short_name": "VidPull",
+  "version": "1.0.0",
+  "description": "Local, open-source video & stream detector and downloader. Supports MP4, WebM, HLS (.m3u8) to MP4, DASH (.mpd), audio tracks, live recording, preview & casting.",
+  "permissions": [
+    "storage",
+    "webRequest",
+    "downloads",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "VidPull — Detected Media",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_page": "dashboard/dashboard.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/detector.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard/dashboard.html", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; media-src * blob: data:; img-src * blob: data:;"
+  }
+}

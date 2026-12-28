@@ -1,0 +1,20 @@
+{
+  "name": "vidpull-extension",
+  "version": "1.0.0",
+  "description": "100% local, open-source Manifest V3 video & stream downloader extension with HLS/DASH parsing, mux.js transmuxing, parallel downloading, live recording, preview & casting.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "test:e2e": "node tests/verify-extension.mjs"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.17",
+    "mux.js": "^7.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "puppeteer-core": "^23.11.1"
+  }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidPull Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon-48.png" alt="VidPull">
+        <div>
+          <div class="sb-name">VidPull</div>
+          <div class="sb-sub">Local Media Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="downloads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Downloads <span class="nav-badge hidden" id="navActiveCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          History
+        </button>
+        <button class="nav-item" data-tab="inspector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Stream Inspector
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Local Processing
+        </div>
+        <div class="sb-meta">Open-Source • mux.js &amp; hls.js</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Downloads / Queue View -->
+      <section class="panel" id="panel-downloads">
+        <div class="panel-header">
+          <div>
+            <h1>Downloads &amp; Live Captures</h1>
+            <p class="panel-sub">Active parallel downloads, HLS-to-MP4 remuxing, DASH tracks, and live stream recordings.</p>
+          </div>
+          <button class="btn btn-secondary" id="btnClearCompleted">Clear Finished</button>
+        </div>
+        <div id="tasksContainer" class="stack"></div>
+      </section>
+
+      <!-- History View -->
+      <section class="panel hidden" id="panel-history">
+        <div class="panel-header">
+          <div>
+            <h1>Download History</h1>
+            <p class="panel-sub">Stored locally in your browser. Zero cloud sync or external tracking.</p>
+          </div>
+          <div class="header-tools">
+            <input type="text" id="historySearch" class="input" placeholder="Search history…">
+            <button class="btn btn-danger-outline" id="btnClearHistory">Clear All</button>
+          </div>
+        </div>
+        <div id="historyContainer" class="stack"></div>
+      </section>
+
+      <!-- Stream Inspector View -->
+      <section class="panel hidden" id="panel-inspector">
+        <div class="panel-header">
+          <div>
+            <h1>Stream Inspector &amp; Player</h1>
+            <p class="panel-sub">Paste any direct video, HLS (.m3u8), or DASH (.mpd) URL to inspect qualities, preview, cast, or download.</p>
+          </div>
+        </div>
+        <div class="card inspector-card">
+          <div class="inspector-row">
+            <input type="url" id="inspectUrlInput" class="input input-lg" placeholder="https://example.com/stream/master.m3u8">
+            <button class="btn btn-primary" id="btnInspectUrl">Inspect</button>
+            <button class="btn btn-secondary" id="btnInspectorDirectDl">Direct Download</button>
+          </div>
+          <div id="inspectorStatus" class="inspector-status hidden"></div>
+          <div id="inspectorResult" class="hidden">
+            <div class="inspector-player-wrap">
+              <video id="inspectorVideo" controls playsinline></video>
+              <div class="player-bar">
+                <span id="inspectorMeta"></span>
+                <div class="player-btns">
+                  <button class="btn btn-sm btn-secondary" id="btnInspectorPip">PiP</button>
+                  <button class="btn btn-sm btn-secondary" id="btnInspectorCast">Cast</button>
+                  <button class="btn btn-sm btn-danger hidden" id="btnInspectorLiveRec">Record Live</button>
+                </div>
+              </div>
+            </div>
+            <h3>Available Qualities &amp; Tracks</h3>
+            <div id="inspectorVariants" class="variants-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section class="panel hidden" id="panel-settings">
+        <div class="panel-header">
+          <div>
+            <h1>Settings</h1>
+            <p class="panel-sub">Tune concurrency, output format, appearance, and stream detection behavior.</p>
+          </div>
+        </div>
+        <div class="card settings-grid">
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Appearance</div>
+              <div class="setting-desc">Follow system theme or force Light / Dark mode.</div>
+            </div>
+            <select id="setTheme" class="input">
+              <option value="auto">Auto (System)</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Parallel Download Threads</div>
+              <div class="setting-desc">Number of simultaneous segment or Range chunk downloads (1–12).</div>
+            </div>
+            <input type="number" id="setConcurrency" class="input input-sm" min="1" max="12" value="6">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">HLS Output Container</div>
+              <div class="setting-desc">MP4 transmuxes MPEG-TS segments locally using mux.js without re-encoding.</div>
+            </div>
+            <select id="setHlsFormat" class="input">
+              <option value="mp4">MP4 (Transmuxed via mux.js)</option>
+              <option value="ts">TS (Raw MPEG-TS)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Filename Template</div>
+              <div class="setting-desc">Variables: <code>{title}</code>, <code>{quality}</code>, <code>{host}</code>, <code>{date}</code></div>
+            </div>
+            <input type="text" id="setTemplate" class="input" value="{title}_{quality}">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Download Subfolder</div>
+              <div class="setting-desc">
+                Saves inside your browser's Downloads folder. Leave blank for root.<br>
+                Preview: <code id="pathPreview">Downloads/sample_1080p.mp4</code>
+              </div>
+            </div>
+            <input type="text" id="setSubfolder" class="input" placeholder="e.g. VidPull or Videos/Courses">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Always Ask Where to Save</div>
+              <div class="setting-desc">
+                Open the folder picker on every download to save to any drive or directory.
+                <button type="button" class="btn btn-sm btn-secondary" id="btnOpenBrowserDownloads" style="margin-left:8px">Change Default Folder</button>
+              </div>
+            </div>
+            <input type="checkbox" id="setAskSaveLocation" class="toggle">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Minimum Media Size (KB)</div>
+              <div class="setting-desc">Ignore tiny tracking videos below this threshold.</div>
+            </div>
+            <input type="number" id="setMinSize" class="input input-sm" min="0" max="10000" value="10">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Auto-Detect Network Streams</div>
+              <div class="setting-desc">Automatically sniff MP4, WebM, HLS, DASH, and audio traffic per tab.</div>
+            </div>
+            <input type="checkbox" id="setAutoDetect" class="toggle">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Parallel Range Downloads</div>
+              <div class="setting-desc">Split large direct video files (≥ 5 MB) into parallel byte-range requests.</div>
+            </div>
+            <input type="checkbox" id="setParallelDirect" class="toggle">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <div class="setting-title">Desktop Notifications</div>
+              <div class="setting-desc">Show a notification when a download or recording completes.</div>
+            </div>
+            <input type="checkbox" id="setNotifications" class="toggle">
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
+          <span class="saved-msg hidden" id="settingsSavedMsg">Saved!</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

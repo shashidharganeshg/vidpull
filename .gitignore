@@ -1,0 +1,8 @@
+node_modules/
+tests/downloads/
+tests/screenshots/
+tests/fixtures/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
