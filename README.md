@@ -29,13 +29,6 @@
 
 ---
 
-> [!NOTE]
-> **Heads-up:** This is a **vibe-coded project** built with AI for personal use and shared freely for everyone else. It's provided **"as is"** under the [MIT License](LICENSE) — things may occasionally be quirky on unusual websites, and bugs or PRs are always welcome!
->
-> Please only download videos you have permission to save, and respect creators, copyright laws, and site rules.
-
----
-
 ## ✨ Why You'll Love It
 
 - 🎯 **Auto-detects videos & audio** — Just play a video and the little badge lights up with what's ready to save.
@@ -81,6 +74,7 @@
 
 - **What about YouTube, Netflix, Disney+, etc.?** Sites that lock their videos with copyright protection (DRM) or strict restrictions won't let VidPull download them — VidPull shows a clear badge instead of trying to break those locks.
 - **Page recordings** made with the **Record Video** button go straight to your browser's main `Downloads` folder.
+- **Responsible use:** Please only download media you have permission to save, and respect copyright laws and site terms.
 
 ---
 
@@ -96,6 +90,8 @@ Spotted a bug, a weird website, or an idea to make VidPull better? Open an issue
 <summary><strong>Click to expand project setup, architecture & technical specs</strong></summary>
 
 ### Stack & Capabilities
+> *Note: This project was vibe-coded with AI assistance and is shared as-is under the MIT License. Issues and pull requests are welcome.*
+
 - **Manifest V3** Chrome/Chromium extension — zero external backend, 100% local processing.
 - **Network & DOM detection:** `chrome.webRequest` sniffer + `MutationObserver` scanner for `<video>`, `<audio>`, `<source>`, OpenGraph, JSON-LD, and direct media links. Supports `MP4`, `WebM`, `MOV`, `MKV`, `HLS (.m3u8)`, `DASH (.mpd)`, `MP3`, `M4A`, `WAV`, `FLAC`, `OGG`, and `OPUS`.
 - **Header preservation:** Temporary `declarativeNetRequest` session rules pass `Referer`/`Origin` headers for hotlink-protected streams.
