@@ -4,7 +4,7 @@
   <p><strong>A 100% local, open-source Manifest V3 video &amp; stream downloader extension for Chrome, Edge, and Brave.</strong></p>
 
   <p>
-    <a href="https://github.com/shashidharganeshg/vidpull/releases/latest/download/vidpull-extension-v1.0.0.zip">
+    <a href="https://github.com/shashidharganeshg/vidpull/raw/main/release/vidpull-extension-v1.0.0.zip">
       <img src="https://img.shields.io/badge/Download-VidPull%20v1.0.0%20(.zip)-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download VidPull v1.0.0">
     </a>
     <a href="https://github.com/shashidharganeshg/vidpull/releases/latest">
